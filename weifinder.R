@@ -46,7 +46,7 @@ if (nrow(scored) > 0) {
   season$weeks <- aggregate(error ~ name, data = scored, FUN = length)$error
   season <- season[order(season$error), ]
   season_tab <- data.frame(Rank = rank(season$error, ties.method = "min"), Name = season$name, Weeks = season$weeks, AvgError = round(season$error, 2))
-  page <- c(css, paste0("<h3>Latest release: week ending ", last_obs, "</h3>"), kable(head(week_tab, 50), format = "html", row.names = FALSE), "<h3>Season standings</h3>", kable(head(season_tab, 50), format = "html", row.names = FALSE))
+  page <- c(css, paste0("<h3>Latest release: week ending ", last_obs, "</h3>"), kable(head(week_tab, 50), format = "html", row.names = FALSE), "<h3>All-Time Forecasters</h3>", kable(head(season_tab, 10), format = "html", row.names = FALSE))
 } else {
   page <- c(css, "<p>No scored forecasts yet.</p>")
 }
