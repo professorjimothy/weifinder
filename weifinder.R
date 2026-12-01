@@ -22,6 +22,12 @@ if (!(latest$date %in% first_pub$date)) {
 resp <- read.csv("https://docs.google.com/spreadsheets/d/e/2PACX-1vQef0lV5pWsna4iOKjnsYtz2rYu7Oaz0phJjuQo9DPklMhqz7eIBNjnLVOCNAB5evuOqoUH1WF8j-lL/pub?gid=1947992678&single=true&output=csv", stringsAsFactors = FALSE)
 resp <- resp[, 1:4]
 names(resp) <- c("timestamp", "first", "last", "forecast")
+if (file.exists("data/all_forecasts.csv")) {
+  archive <- read.csv("data/all_forecasts.csv", stringsAsFactors = FALSE)
+  resp <- rbind(archive, resp)
+}
+resp <- resp[!duplicated(resp), ]
+write.csv(resp, "data/all_forecasts.csv", row.names = FALSE)
 resp$time <- as.POSIXct(resp$timestamp, format = "%m/%d/%Y %H:%M:%S", tz = "America/New_York")
 resp$forecast <- as.numeric(resp$forecast)
 resp <- resp[!is.na(resp$time) & !is.na(resp$forecast), ]
