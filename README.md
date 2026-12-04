@@ -11,10 +11,10 @@ A weekly forecasting game for the Weekly Economic Index (WEI). Players guess the
 
 ## Scoring
 
-- Error = |forecast - actual WEI|. The actual value is the first-published value, which is never overwritten.
+- Error = |forecast - actual WEI|. The actual value is the first-published value.
 - A forecast submitted by Wednesday 11:59 pm ET counts toward Thursday's release. Anything submitted later counts toward the following week.
 - Only a player's latest forecast for a given release counts.
-- Players are identified by the first and last name they type.
+- Players are identified by the first and last name.
 - The weekly table shows the top 50. The all-time table shows the top 10 by average error across all weeks played.
 
 ## Files
