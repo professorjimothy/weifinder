@@ -1,7 +1,7 @@
 name: weifinder
 on:
   schedule:
-    - cron: '0 20 * * 4,5'
+    - cron: '23 20 * * 4,5'
   workflow_dispatch:
 permissions:
   contents: write
